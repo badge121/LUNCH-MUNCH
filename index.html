@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickBite | 15 Minutes, One Samosa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="QuickBite home">
+      <span class="brand-mark">QB</span>
+      <span><strong>QuickBite</strong><small>15 minutes, one samosa.</small></span>
+    </a>
+    <div class="role-switch" aria-label="Choose user type">
+      <button class="role-btn active" data-role="customer">Student / Customer</button>
+      <button class="role-btn" data-role="vendor">Canteen / Vendor</button>
+    </div>
+    <div class="top-status"><span class="live-dot"></span> Canteen is open</div>
+  </header>
+
+  <main>
+    <section id="customerView" class="view">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">STUDENT DASHBOARD</p>
+          <h1>Good day, <span id="customerGreeting">Student</span> 👋</h1>
+          <p class="muted">Order before your break. Skip the queue when it starts.</p>
+        </div>
+        <div class="profile-chip">
+          <div class="avatar">S</div>
+          <div><strong id="profileName">Student User</strong><small>Customer profile</small></div>
+          <button class="text-btn" id="editProfileBtn">Edit</button>
+        </div>
+      </div>
+
+      <section class="hero-banner">
+        <div>
+          <span class="pill pill-light">BEAT THE BREAK RUSH</span>
+          <h2>Your break is short.<br/>Your order shouldn't take it.</h2>
+          <p>Pre-order your favourites, get a token and collect without waiting in line.</p>
+          <a href="#menuSection" class="hero-cta">Explore menu <span>→</span></a>
+        </div>
+        <div class="hero-illustration" aria-hidden="true"><span>🥟</span><span>☕</span><span>🍟</span></div>
+      </section>
+
+      <section class="quick-stats">
+        <div class="stat-card"><span class="stat-icon">⚡</span><div><strong>Skip the queue</strong><small>Order before the bell</small></div></div>
+        <div class="stat-card"><span class="stat-icon">🎟️</span><div><strong>One clear token</strong><small>Easy pickup at the counter</small></div></div>
+        <div class="stat-card"><span class="stat-icon">🧾</span><div><strong>Instant bill</strong><small>Know your total upfront</small></div></div>
+      </section>
+
+      <section id="menuSection" class="section-block">
+        <div class="section-heading">
+          <div><p class="eyebrow">FRESH FROM THE CANTEEN</p><h2>What's on the menu?</h2></div>
+          <span class="muted small">Choose your break-time bites</span>
+        </div>
+        <div class="category-row" id="categoryRow">
+          <button class="category-btn active" data-category="All">All items</button>
+          <button class="category-btn" data-category="Snacks">Snacks</button>
+          <button class="category-btn" data-category="Meals">Meals</button>
+          <button class="category-btn" data-category="Beverages">Beverages</button>
+          <button class="category-btn" data-category="Bakery">Bakery</button>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+
+      <section class="order-bottom-grid">
+        <div class="panel cart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your cart <span class="count-badge" id="cartCount">0</span></h2></div><button class="text-btn" id="clearCartBtn">Clear</button></div>
+          <div id="cartItems" class="cart-items"><div class="empty-state">Your cart is empty. Add a snack to get started.</div></div>
+          <div class="cart-total"><span>Estimated total</span><strong id="cartTotal">₹0</strong></div>
+          <label class="field-label" for="pickupSlot">Pickup break</label>
+          <select id="pickupSlot" class="input">
+            <option value="Next break">Next break</option>
+            <option value="10:30 AM break">10:30 AM break</option>
+            <option value="12:30 PM lunch">12:30 PM lunch</option>
+            <option value="3:00 PM break">3:00 PM break</option>
+          </select>
+          <button id="placeOrderBtn" class="primary-btn full-btn">Place pre-order <span>→</span></button>
+          <p class="fine-print">Your token and bill will appear as soon as your order is placed.</p>
+        </div>
+        <div class="panel recent-panel">
+          <div class="panel-heading"><div><p class="eyebrow">KEEP TRACK</p><h2>Your recent orders</h2></div></div>
+          <div id="customerOrders" class="customer-orders"><div class="empty-state">Your placed orders will show here.</div></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="vendorView" class="view hidden">
+      <div class="welcome-row vendor-welcome">
+        <div><p class="eyebrow">CANTEEN MANAGEMENT</p><h1>Order control centre</h1><p class="muted">See what needs to be made, group similar items and keep pickup moving.</p></div>
+        <div class="vendor-profile"><div class="avatar vendor-avatar">V</div><div><strong>Campus Canteen</strong><small>Vendor workspace</small></div></div>
+      </div>
+
+      <section class="vendor-stats">
+        <div class="vendor-stat"><small>TOTAL ORDERS</small><strong id="totalOrders">0</strong><span>All placed orders</span></div>
+        <div class="vendor-stat"><small>ITEMS TO PREPARE</small><strong id="totalItems">0</strong><span>Across active orders</span></div>
+        <div class="vendor-stat"><small>READY FOR PICKUP</small><strong id="readyOrders">0</strong><span>Customers can collect</span></div>
+        <div class="vendor-stat"><small>SALES VALUE</small><strong id="salesValue">₹0</strong><span>From all orders</span></div>
+      </section>
+
+      <section class="panel vendor-panel">
+        <div class="panel-heading vendor-heading">
+          <div><p class="eyebrow">KITCHEN QUEUE</p><h2>Manage incoming orders</h2><p class="muted small">Use grouped items to prepare batches, or open a token to handle one customer.</p></div>
+          <button class="outline-btn" id="demoResetBtn">Reset demo orders</button>
+        </div>
+        <div class="vendor-tabs" id="vendorTabs">
+          <button class="vendor-tab active" data-tab="grouped">Grouped items <span id="groupedBadge">0</span></button>
+          <button class="vendor-tab" data-tab="orders">Individual orders <span id="ordersBadge">0</span></button>
+        </div>
+        <div id="groupedTab" class="vendor-tab-content">
+          <div class="subheading"><div><h3>Prepare similar items together</h3><p class="muted small">Combined quantities from all orders that are not yet ready.</p></div><span class="pill pill-orange">BATCH VIEW</span></div>
+          <div id="groupedOrders" class="grouped-grid"></div>
+        </div>
+        <div id="ordersTab" class="vendor-tab-content hidden">
+          <div class="filter-row">
+            <div><h3>Every customer order</h3><p class="muted small">Open a token for the full bill and update its status.</p></div>
+            <select id="orderFilter" class="input compact-input"><option value="All">All orders</option><option value="Received">Received</option><option value="Preparing">Preparing</option><option value="Ready">Ready</option><option value="Collected">Collected</option></select>
+          </div>
+          <div id="individualOrders" class="individual-orders"></div>
+        </div>
+      </section>
+      <div class="vendor-tip"><span>💡</span><p><strong>Quick workflow:</strong> Prepare grouped samosas, rolls or drinks together. Then open each token and mark it ready when that customer's complete order is packed.</p></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="profileModal">
+    <div class="modal">
+      <button class="modal-close" data-close="profileModal">×</button>
+      <p class="eyebrow">YOUR PROFILE</p><h2>Student details</h2>
+      <label class="field-label" for="studentName">Name</label><input id="studentName" class="input" placeholder="e.g. Aditi Sharma"/>
+      <label class="field-label" for="studentId">Roll number / ID</label><input id="studentId" class="input" placeholder="e.g. 24CSE102"/>
+      <button class="primary-btn full-btn" id="saveProfileBtn">Save profile</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="billModal">
+    <div class="modal bill-modal">
+      <button class="modal-close" data-close="billModal">×</button>
+      <div class="bill-top"><span class="brand-mark">QB</span><p class="eyebrow">ORDER CONFIRMED</p><h2>Your pickup token</h2><div class="token-number" id="billToken">#QB001</div><span class="pill pill-green">Show this token at pickup</span></div>
+      <div id="billDetails" class="bill-details"></div>
+      <div class="bill-total"><span>Total paid at counter</span><strong id="billTotal">₹0</strong></div>
+      <p class="fine-print centered">Please collect your order during your selected break.</p>
+      <button class="primary-btn full-btn" data-close="billModal">Done</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <footer><span>QuickBite</span> · A smarter way to enjoy your campus break.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
